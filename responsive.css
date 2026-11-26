@@ -165,11 +165,17 @@
     }
 
     .glitch-text {
-        font-size: 7.4vw;
-        letter-spacing: 1px;
+        font-size: 7.2vw;
+        letter-spacing: 3px;
         transform: none;
         white-space: normal;
     }
+
+    /* single-side, thinner ghost so small letters stay readable */
+    .glitch-text .pc1 { text-shadow: 2px 0 #FF71A7; }
+    .glitch-text .pc2 { text-shadow: 2px 0 #FFE86E; }
+    .glitch-text .pc3 { text-shadow: 2px 0 #7DE2D1; }
+    .glitch-text .pc4 { text-shadow: 2px 0 #36BAFF; }
 
     .portfolio-glitch-link:hover .glitch-text {
         transform: none;
