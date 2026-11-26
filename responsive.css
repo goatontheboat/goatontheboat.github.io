@@ -165,13 +165,14 @@
     }
 
     .glitch-text {
-        font-size: 7vw;
-        letter-spacing: -1px;
-        transform: scaleX(1.1);
+        font-size: 7.4vw;
+        letter-spacing: 1px;
+        transform: none;
+        white-space: normal;
     }
 
     .portfolio-glitch-link:hover .glitch-text {
-        transform: scaleX(1.1);
+        transform: none;
     }
 
     /* footer */
