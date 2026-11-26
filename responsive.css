@@ -1,0 +1,309 @@
+/* ===========================================================
+   goat on the boat — mobile layout (iPhone / small screens)
+   Loaded after each page's own <style>, so desktop rendering
+   is untouched: everything here lives inside one media query.
+   =========================================================== */
+
+@media (max-width: 768px) {
+
+    /* ---------- shared ---------- */
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    img,
+    iframe,
+    table,
+    video {
+        max-width: 100%;
+    }
+
+    body {
+        padding: 20px 16px 32px;
+    }
+
+    /* header + back arrow */
+    .top-left-back {
+        top: 16px;
+        left: 16px;
+    }
+
+    .mspaint-arrow {
+        width: 40px;
+        height: 24px;
+    }
+
+    .header {
+        margin-top: 52px;
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+    }
+
+    .glitch-title {
+        gap: 4px;
+        flex-wrap: wrap;
+    }
+
+    .glitch-title .char,
+    .char {
+        font-size: 2.4rem;
+        text-shadow: 2px 0 #FF71A7, -2px 0 #36BAFF;
+    }
+
+    /* cards */
+    .card,
+    .full-card,
+    .featured-card,
+    .sound-item {
+        padding: 16px;
+        margin-bottom: 20px;
+        border-width: 3px;
+    }
+
+    .featured-card {
+        border-width: 3px;
+    }
+
+    .featured-card h2 {
+        border-left-width: 8px;
+        padding-left: 10px;
+    }
+
+    h2 {
+        font-size: 0.98rem;
+        letter-spacing: 0;
+        line-height: 1.45;
+        overflow-wrap: break-word;
+    }
+
+    .impact-score {
+        font-size: 2.5rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* two-column grids become one column */
+    .grid-container,
+    .grid-container[style] {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .full-card,
+    .event-note {
+        grid-column: auto;
+    }
+
+    .event-note {
+        font-size: 1rem;
+        line-height: 1.7;
+        padding: 16px;
+        margin-bottom: 20px;
+    }
+
+    /* media */
+    canvas {
+        height: 220px !important;
+        margin-top: 10px;
+    }
+
+    iframe {
+        height: 200px;
+        margin-top: 10px;
+    }
+
+    .main-video {
+        height: 220px;
+    }
+
+    /* lists inside cards */
+    .card ul {
+        padding-left: 0;
+        font-size: 0.95rem;
+        line-height: 1.9;
+    }
+
+    /* month buttons: 6 columns -> 3 columns, touch friendly */
+    .month-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .month-btn {
+        padding: 14px 4px;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+    }
+
+    /* data table */
+    .content-table {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    .content-table th,
+    .content-table td {
+        padding: 8px 6px;
+        font-size: 0.74rem;
+        line-height: 1.5;
+        word-break: break-word;
+    }
+
+    /* VIEW PORTFOLIO banner */
+    .system-portfolio-area {
+        margin: 28px 0;
+    }
+
+    .portfolio-glitch-link {
+        padding: 14px 0;
+        border-width: 4px;
+    }
+
+    .glitch-text {
+        font-size: 7vw;
+        letter-spacing: -1px;
+        transform: scaleX(1.1);
+    }
+
+    .portfolio-glitch-link:hover .glitch-text {
+        transform: scaleX(1.1);
+    }
+
+    /* footer */
+    footer {
+        margin-top: 32px;
+        padding-top: 20px;
+        font-size: 0.85rem;
+        line-height: 2;
+    }
+
+    .sns-links a,
+    .sns-links .email-text {
+        display: inline-block;
+        margin: 4px 10px;
+        font-size: 0.85rem;
+    }
+
+    /* ---------- index.html ---------- */
+    body:has(.container) {
+        padding: 28px 0;
+    }
+
+    .text-line {
+        font-size: 8vw;
+        line-height: 0.78;
+    }
+
+    /* ---------- year_select.html ---------- */
+    .year-link,
+    .glitch-link {
+        width: 86vw;
+    }
+
+    .year-link {
+        font-size: 19vw;
+        margin: 8px 0;
+    }
+
+    .glitch-link .char {
+        font-size: 6.2vw;
+    }
+
+    /* ---------- sound.html ---------- */
+    .sound-link {
+        width: 86vw;
+        font-size: 15vw;
+        margin: 10px 0;
+    }
+
+    /* ---------- coming_soon.html ---------- */
+    body:has(.character-work) {
+        height: auto;
+        min-height: 100vh;
+        box-sizing: border-box;
+        padding: 32px 16px;
+    }
+
+    .character-work img {
+        width: min(84vw, 320px);
+        border-width: 4px;
+    }
+
+    h1 {
+        font-size: 1.55rem;
+        letter-spacing: 4px;
+        margin-top: 20px;
+    }
+
+    .back-btn {
+        margin-top: 32px;
+        font-size: 0.95rem;
+        border-bottom-width: 4px;
+        padding: 8px 4px;
+    }
+
+    /* ---------- portfolio.html ---------- */
+    .statement {
+        font-size: 1.02rem;
+        line-height: 1.9;
+        text-align: left;
+    }
+
+    .cv-item {
+        font-size: 0.92rem;
+        line-height: 1.7;
+    }
+
+    table td {
+        font-size: 0.88rem;
+        padding: 10px 0;
+    }
+
+    td.year,
+    .year {
+        width: 72px;
+        padding-right: 8px;
+        white-space: nowrap;
+    }
+
+    .section {
+        margin-bottom: 30px;
+    }
+
+    .pdf-view-btn {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 16px 12px;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+    /* ---------- layer_01.html ---------- */
+    .sound-grid {
+        gap: 16px;
+    }
+
+    .sound-item h3 {
+        font-size: 1rem;
+    }
+
+    .timeline-container {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.78rem;
+    }
+
+    .controls {
+        gap: 8px;
+    }
+
+    .volume-container {
+        margin-left: 0;
+    }
+}

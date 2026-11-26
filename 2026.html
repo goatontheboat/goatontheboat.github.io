@@ -159,6 +159,7 @@
             transform: scaleX(2.0) skewX(-5deg); 
         }
     </style>
+    <link rel="stylesheet" href="responsive.css">
 </head>
 <body>
 
@@ -203,7 +204,7 @@
     </div>
 
     <div class="card">
-        <h2>ANNUAL PERFORMANCE GRAPH (JAN-AUG)</h2>
+        <h2>ANNUAL PERFORMANCE GRAPH (JAN-OCT)</h2>
         <canvas id="annualChart"></canvas>
     </div>
 
@@ -230,13 +231,13 @@
     <div class="grid-container">
         <div class="card">
             <h2>TOTAL INTEGRATED IMPACT</h2>
-            <div class="impact-score">133,423</div>
+            <div class="impact-score">164,209</div>
         </div>
         <div class="card">
             <h2>SYSTEM PERFORMANCE</h2>
             <ul style="list-style: none; padding: 0; font-weight: 700; line-height: 1.8; font-family: 'Nanum Myeongjo', 'NanumMyeongjo', serif;">
-                <li>WATCH TIME: 209.6H</li>
-                <li>AVG. RETENTION: 0:27</li>
+                <li>WATCH TIME: 378.7H</li>
+                <li>AVG. RETENTION: 0:29</li>
                 <li>PLATFORM: YOUTUBE</li>
             </ul>
         </div>
@@ -262,8 +263,8 @@
             <a href="2026_06.html" class="month-btn">JUN</a>
             <a href="2026_07.html" class="month-btn">JUL</a>
             <a href="2026_08.html" class="month-btn">AUG</a>
-            <a href="coming_soon.html" class="month-btn">SEP</a>
-            <a href="coming_soon.html" class="month-btn">OCT</a>
+            <a href="2026_09.html" class="month-btn">SEP</a>
+            <a href="2026_10.html" class="month-btn">OCT</a>
             <a href="coming_soon.html" class="month-btn">NOV</a>
             <a href="coming_soon.html" class="month-btn">DEC</a>
         </div>
@@ -282,10 +283,10 @@
         new Chart(ctx, {
             type: 'line',
             data: {
-                labels: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG'],
+                labels: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT'],
                 datasets: [{
                     label: 'VIEWS',
-                    data: [29703, 32932, 21225, 11019, 10694, 8292, 7917, 11641],
+                    data: [29703, 32932, 21225, 11019, 10694, 8292, 7917, 11641, 15274, 15512],
                     borderColor: '#000',
                     borderWidth: 4,
                     fill: false,
