@@ -365,7 +365,7 @@
     <div class="card">
         <h2>SOUND WORK - LAYER 02</h2>
         <p style="font-size: 0.95rem; font-weight: 700; margin-bottom: 25px; line-height: 1.8;">
-            LAYER 01의 개별 재생·음량 조절에서 확장하여, 청취자가 각 사운드 레이어의 좌우 공간 배치(Panning)와 주파수 대역(3-Band EQ)까지 직접 조율할 수 있도록 구성한 작업입니다. (현재 임시 테스트 음원으로 동작합니다.)
+            LAYER 01의 개별 재생·음량 조절에서 확장하여, 청취자가 각 사운드 레이어의 좌우 공간 배치(Panning)와 주파수 대역(3-Band EQ)까지 직접 조율할 수 있도록 구성한 작업입니다. 숲의 새, 개울물, 키 큰 풀잎을 스치는 바람, 개구리, 귀뚜라미 — 다섯 겹의 자연음을 각자의 위치와 음색으로 겹쳐 하나의 밤 풍경을 만들어 보세요.
         </p>
 
         <div class="sound-grid">
@@ -374,9 +374,8 @@
             <div class="sound-item" id="track-1">
                 <div class="sound-item-head">
                     <h3>01. BIRDS</h3>
-                    <span class="track-sub">테스트 음원 연결됨</span>
                 </div>
-                <audio id="audio-1" src="audio_grass.mp3" preload="auto"></audio>
+                <audio id="audio-1" src="audio_l2_birds.mp3" preload="auto"></audio>
                 <div class="timeline-container">
                     <span id="current-time-1">00:00</span>
                     <input type="range" id="seek-bar-1" value="0" max="100" step="0.1" oninput="seekAudio(1, this.value)" onchange="seekAudio(1, this.value)">
@@ -460,9 +459,8 @@
             <div class="sound-item" id="track-2">
                 <div class="sound-item-head">
                     <h3>02. STREAM</h3>
-                    <span class="track-sub">테스트 음원 연결됨</span>
                 </div>
-                <audio id="audio-2" src="audio_ocean.mp3" preload="auto"></audio>
+                <audio id="audio-2" src="audio_l2_stream.mp3" preload="auto"></audio>
                 <div class="timeline-container">
                     <span id="current-time-2">00:00</span>
                     <input type="range" id="seek-bar-2" value="0" max="100" step="0.1" oninput="seekAudio(2, this.value)" onchange="seekAudio(2, this.value)">
@@ -545,10 +543,9 @@
             <!-- Track 3 -->
             <div class="sound-item" id="track-3">
                 <div class="sound-item-head">
-                    <h3>03. LEAVES &amp; BRANCHES</h3>
-                    <span class="track-sub">테스트 음원 연결됨</span>
+                    <h3>03. TALL GRASS</h3>
                 </div>
-                <audio id="audio-3" src="audio_wind.mp3" preload="auto"></audio>
+                <audio id="audio-3" src="audio_l2_grass.mp3" preload="auto"></audio>
                 <div class="timeline-container">
                     <span id="current-time-3">00:00</span>
                     <input type="range" id="seek-bar-3" value="0" max="100" step="0.1" oninput="seekAudio(3, this.value)" onchange="seekAudio(3, this.value)">
@@ -631,10 +628,9 @@
             <!-- Track 4 -->
             <div class="sound-item" id="track-4">
                 <div class="sound-item-head">
-                    <h3>04. FALLEN LEAVES</h3>
-                    <span class="track-sub">테스트 음원 연결됨</span>
+                    <h3>04. FROGS</h3>
                 </div>
-                <audio id="audio-4" src="audio_rain.mp3" preload="auto"></audio>
+                <audio id="audio-4" src="audio_l2_frogs.mp3" preload="auto"></audio>
                 <div class="timeline-container">
                     <span id="current-time-4">00:00</span>
                     <input type="range" id="seek-bar-4" value="0" max="100" step="0.1" oninput="seekAudio(4, this.value)" onchange="seekAudio(4, this.value)">
@@ -714,6 +710,91 @@
                 </div>
             </div>
 
+            <!-- Track 5 -->
+            <div class="sound-item" id="track-5">
+                <div class="sound-item-head">
+                    <h3>05. CRICKETS</h3>
+                </div>
+                <audio id="audio-5" src="audio_l2_crickets.mp3" preload="auto"></audio>
+                <div class="timeline-container">
+                    <span id="current-time-5">00:00</span>
+                    <input type="range" id="seek-bar-5" value="0" max="100" step="0.1" oninput="seekAudio(5, this.value)" onchange="seekAudio(5, this.value)">
+                    <span id="duration-5">00:00</span>
+                </div>
+                <div class="controls">
+                    <button class="icon-btn" onclick="playAudio(5)" title="재생">
+                        <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+                    </button>
+                    <button class="icon-btn" onclick="pauseAudio(5)" title="일시정지">
+                        <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    </button>
+                    <button class="icon-btn" onclick="replayAudio(5)" title="다시 재생">
+                        <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                    </button>
+                    <button id="loop-btn-5" class="icon-btn" onclick="toggleLoop(5)" title="반복 재생: OFF">
+                        <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+                    </button>
+                    <button id="mute-btn-5" class="icon-btn text-btn" onclick="toggleMute(5)" title="음소거">MUTE</button>
+                    <button id="solo-btn-5" class="icon-btn text-btn" onclick="toggleSolo(5)" title="솔로">SOLO</button>
+                    <div class="volume-container">
+                        <span>볼륨</span>
+                        <input type="range" id="vol-5" min="0" max="1" step="0.02" value="1" oninput="setVolume(5, this.value)">
+                    </div>
+                </div>
+                <div class="mixer-panel">
+                    <div class="mixer-header">
+                        <span>MIXER (PAN &amp; 3-BAND EQ)</span>
+                        <button class="reset-btn" onclick="resetMixer(5)">초기화</button>
+                    </div>
+                    <div class="mixer-grid">
+                        <div class="mixer-control">
+                            <div class="mixer-label-row">
+                                <span>PAN (좌우 위치)</span>
+                                <span class="mixer-val" id="pan-val-5">C</span>
+                            </div>
+                            <div class="mixer-slider-row">
+                                <span>L</span>
+                                <input type="range" id="pan-5" min="-1" max="1" step="0.05" value="0" oninput="setPan(5, this.value)">
+                                <span>R</span>
+                            </div>
+                        </div>
+                        <div class="mixer-control">
+                            <div class="mixer-label-row">
+                                <span>LOW (저음 120Hz)</span>
+                                <span class="mixer-val" id="low-val-5">0.0 dB</span>
+                            </div>
+                            <div class="mixer-slider-row">
+                                <span>-12</span>
+                                <input type="range" id="low-5" min="-12" max="12" step="0.5" value="0" oninput="setEq(5, 'low', this.value)">
+                                <span>+12</span>
+                            </div>
+                        </div>
+                        <div class="mixer-control">
+                            <div class="mixer-label-row">
+                                <span>MID (중음 1kHz)</span>
+                                <span class="mixer-val" id="mid-val-5">0.0 dB</span>
+                            </div>
+                            <div class="mixer-slider-row">
+                                <span>-12</span>
+                                <input type="range" id="mid-5" min="-12" max="12" step="0.5" value="0" oninput="setEq(5, 'mid', this.value)">
+                                <span>+12</span>
+                            </div>
+                        </div>
+                        <div class="mixer-control">
+                            <div class="mixer-label-row">
+                                <span>HIGH (고음 6kHz)</span>
+                                <span class="mixer-val" id="high-val-5">0.0 dB</span>
+                            </div>
+                            <div class="mixer-slider-row">
+                                <span>-12</span>
+                                <input type="range" id="high-5" min="-12" max="12" step="0.5" value="0" oninput="setEq(5, 'high', this.value)">
+                                <span>+12</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -726,7 +807,7 @@
     </footer>
 
     <script>
-        const TRACK_COUNT = 4;
+        const TRACK_COUNT = 5;
         let audioCtx = null;
         const tracks = {};
 
