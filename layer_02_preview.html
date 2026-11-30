@@ -187,9 +187,11 @@
             fill: #000;
         }
 
-        .icon-btn:hover {
-            background: #36BAFF;
-            border-color: #000;
+        @media (hover: hover) and (pointer: fine) {
+            .icon-btn:hover {
+                background: #36BAFF;
+                border-color: #000;
+            }
         }
 
         .icon-btn.active {
@@ -200,6 +202,18 @@
         .icon-btn.solo-active {
             background: #FFE86E;
             border-color: #000;
+        }
+
+        .text-btn:hover {
+            background: transparent;
+        }
+
+        .text-btn.active:hover {
+            background: #FF71A7;
+        }
+
+        .text-btn.solo-active:hover {
+            background: #FFE86E;
         }
 
         .volume-container {
@@ -884,13 +898,17 @@
 
         function toggleMute(trackNum) {
             tracks[trackNum].muted = !tracks[trackNum].muted;
-            document.getElementById(`mute-btn-${trackNum}`).classList.toggle('active', tracks[trackNum].muted);
+            const btn = document.getElementById(`mute-btn-${trackNum}`);
+            btn.classList.toggle('active', tracks[trackNum].muted);
+            btn.blur();
             updateAllGains();
         }
 
         function toggleSolo(trackNum) {
             tracks[trackNum].solo = !tracks[trackNum].solo;
-            document.getElementById(`solo-btn-${trackNum}`).classList.toggle('solo-active', tracks[trackNum].solo);
+            const btn = document.getElementById(`solo-btn-${trackNum}`);
+            btn.classList.toggle('solo-active', tracks[trackNum].solo);
+            btn.blur();
             updateAllGains();
         }
 
