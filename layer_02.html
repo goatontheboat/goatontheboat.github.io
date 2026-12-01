@@ -233,21 +233,21 @@
         }
 
         @media (max-width: 420px) {
-            .controls {
-                gap: clamp(5px, 1.8vw, 10px);
+            .sound-item .controls {
+                gap: 6px;
             }
-            .icon-btn {
-                width: clamp(32px, 9.2vw, 40px);
-                height: clamp(32px, 9.2vw, 40px);
+            .sound-item .icon-btn {
+                width: 32px;
+                height: 32px;
                 font-size: clamp(0.72rem, 2vw, 0.85rem);
             }
-            .icon-btn svg {
-                width: clamp(13px, 3.8vw, 16px);
-                height: clamp(13px, 3.8vw, 16px);
+            .sound-item .icon-btn svg {
+                width: 13px;
+                height: 13px;
             }
-            .text-btn {
+            .sound-item .text-btn {
                 width: auto;
-                padding: 0 clamp(7px, 2.5vw, 12px);
+                padding: 0 7px;
             }
         }
 
@@ -360,7 +360,7 @@
         }
         .sns-links a:hover { color: #FF71A7; opacity: 0.8; }
 
-        @media (min-width: 1024px) {
+        @media (min-width: 1152px) {
             .sound-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 20px;
