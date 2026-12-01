@@ -356,6 +356,105 @@
         }
         .sns-links a:hover { color: #FF71A7; opacity: 0.8; }
 
+        @media (min-width: 1024px) {
+            .sound-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 20px;
+                align-items: stretch;
+            }
+            .sound-item {
+                display: flex;
+                flex-direction: column;
+                padding: 18px;
+            }
+            .sound-item .controls {
+                gap: 6px;
+            }
+            .sound-item .icon-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 0.76rem;
+            }
+            .sound-item .icon-btn svg {
+                width: 14px;
+                height: 14px;
+            }
+            .sound-item .text-btn {
+                width: auto;
+                padding: 0 9px;
+            }
+            .sound-item .volume-container {
+                margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+                margin-top: 4px;
+            }
+            .sound-item .volume-container input[type="range"] {
+                flex-grow: 1;
+            }
+            .sound-item .mixer-panel {
+                margin-top: auto;
+                padding: 14px;
+            }
+            .sound-item .mixer-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        .master-item {
+            background: #f9f9f9;
+        }
+
+        .master-sub {
+            font-size: 0.8rem;
+            color: #555;
+            margin: 4px 0 0 0;
+            line-height: 1.5;
+        }
+
+        .master-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .master-btn {
+            background: #fff;
+            border: 2px solid #000;
+            padding: 8px 12px;
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .master-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: #000;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .master-btn:hover {
+                background: #36BAFF;
+            }
+        }
+
+        .master-btn.play-active,
+        .master-btn.play-active:hover {
+            background: #7DE2D1;
+        }
+
+        .master-btn.pause-active,
+        .master-btn.pause-active:hover {
+            background: #FFE86E;
+        }
+
         @media (max-width: 768px) {
             .mixer-grid {
                 grid-template-columns: 1fr;
@@ -811,6 +910,42 @@
                 </div>
             </div>
 
+            <!-- Master Control (6th slot) -->
+            <div class="sound-item master-item" id="master-control">
+                <div class="sound-item-head">
+                    <h3>MASTER</h3>
+                </div>
+                <p class="master-sub">전체 트랙을 한 번에 재생·일시정지하고 마스터 볼륨을 조절합니다.</p>
+                <div class="master-actions">
+                    <button id="master-play-toggle" class="master-btn" onclick="toggleMasterPlay()" title="전체 재생 / 일시정지">
+                        <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+                        <span>전체 재생</span>
+                    </button>
+                    <button class="master-btn" onclick="stopAllTracks()" title="전체 정지 (처음으로)">
+                        <span>전체 정지</span>
+                    </button>
+                </div>
+                <div class="mixer-panel" style="margin-top: 18px;">
+                    <div class="mixer-header">
+                        <span>MASTER CONTROL</span>
+                        <button class="reset-btn" onclick="resetAllMixers()">전체 초기화</button>
+                    </div>
+                    <div class="mixer-grid" style="grid-template-columns: 1fr;">
+                        <div class="mixer-control">
+                            <div class="mixer-label-row">
+                                <span>MASTER VOLUME (전체 볼륨)</span>
+                                <span class="mixer-val" id="master-vol-val">100%</span>
+                            </div>
+                            <div class="mixer-slider-row">
+                                <span>0</span>
+                                <input type="range" id="master-volume" min="0" max="1" step="0.01" value="1" oninput="setMasterVolume(this.value)">
+                                <span>100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -825,6 +960,7 @@
     <script>
         const TRACK_COUNT = 5;
         let audioCtx = null;
+        let masterVolume = 1;
         const tracks = {};
 
         function ensureAudioContext() {
@@ -879,6 +1015,34 @@
         const PLAY_SVG = '<svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>';
         const PAUSE_SVG = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
 
+        function updateMasterPlayUI() {
+            const btn = document.getElementById('master-play-toggle');
+            if (!btn) return;
+            let anyPlaying = false;
+            let anyPaused = false;
+            for (let i = 1; i <= TRACK_COUNT; i++) {
+                const audio = document.getElementById(`audio-${i}`);
+                if (!audio) continue;
+                if (!audio.paused) {
+                    anyPlaying = true;
+                    break;
+                }
+                if (!audio.ended && audio.currentTime > 0) {
+                    anyPaused = true;
+                }
+            }
+            btn.classList.remove('play-active', 'pause-active');
+            if (anyPlaying) {
+                btn.innerHTML = `${PLAY_SVG}<span>재생 중 (일시정지)</span>`;
+                btn.classList.add('play-active');
+            } else if (anyPaused) {
+                btn.innerHTML = `${PAUSE_SVG}<span>일시정지 (계속)</span>`;
+                btn.classList.add('pause-active');
+            } else {
+                btn.innerHTML = `${PLAY_SVG}<span>전체 재생</span>`;
+            }
+        }
+
         function setPlayToggleUI(i, state) {
             const btn = document.getElementById(`play-toggle-${i}`);
             if (!btn) return;
@@ -895,6 +1059,7 @@
                 btn.innerHTML = PLAY_SVG;
                 btn.title = '재생';
             }
+            updateMasterPlayUI();
         }
 
         function initAudio(i) {
@@ -1014,13 +1179,72 @@
             for (let i = 1; i <= TRACK_COUNT; i++) {
                 const t = tracks[i];
                 const audible = anySolo ? (t.solo && !t.muted) : !t.muted;
+                const finalGain = audible ? t.volume * masterVolume : 0;
                 if (t.nodes) {
-                    t.nodes.gain.gain.value = audible ? t.volume : 0;
+                    t.nodes.gain.gain.value = finalGain;
                 } else {
                     const audio = document.getElementById(`audio-${i}`);
-                    audio.volume = audible ? t.volume : 0;
+                    audio.volume = finalGain;
                 }
             }
+        }
+
+        function setMasterVolume(val) {
+            masterVolume = parseFloat(val);
+            const label = document.getElementById('master-vol-val');
+            if (label) {
+                label.textContent = `${Math.round(masterVolume * 100)}%`;
+            }
+            updateAllGains();
+        }
+
+        function toggleMasterPlay() {
+            ensureAudioContext();
+            const btn = document.getElementById('master-play-toggle');
+            if (btn) btn.blur();
+            let anyPlaying = false;
+            for (let i = 1; i <= TRACK_COUNT; i++) {
+                const audio = document.getElementById(`audio-${i}`);
+                if (audio && !audio.paused) {
+                    anyPlaying = true;
+                    break;
+                }
+            }
+            if (anyPlaying) {
+                for (let i = 1; i <= TRACK_COUNT; i++) {
+                    const audio = document.getElementById(`audio-${i}`);
+                    if (audio && !audio.paused) audio.pause();
+                }
+            } else {
+                for (let i = 1; i <= TRACK_COUNT; i++) {
+                    const audio = document.getElementById(`audio-${i}`);
+                    if (audio) {
+                        audio.play().catch(error => {
+                            console.error("오디오 재생 오류:", error);
+                        });
+                    }
+                }
+            }
+        }
+
+        function stopAllTracks() {
+            for (let i = 1; i <= TRACK_COUNT; i++) {
+                const audio = document.getElementById(`audio-${i}`);
+                if (audio) {
+                    audio.pause();
+                    audio.currentTime = 0;
+                    setPlayToggleUI(i, 'idle');
+                }
+            }
+        }
+
+        function resetAllMixers() {
+            for (let i = 1; i <= TRACK_COUNT; i++) {
+                resetMixer(i);
+            }
+            const mv = document.getElementById('master-volume');
+            if (mv) mv.value = 1;
+            setMasterVolume(1);
         }
 
         function setVolume(trackNum, volumeValue) {
