@@ -173,6 +173,18 @@
             fill: #000;
         }
 
+        .icon-btn.play-active,
+        .icon-btn.play-active:hover {
+            background: #7DE2D1;
+            border-color: #000;
+        }
+
+        .icon-btn.pause-active,
+        .icon-btn.pause-active:hover {
+            background: #FFE86E;
+            border-color: #000;
+        }
+
         .volume-container {
             display: flex;
             align-items: center;
@@ -248,10 +260,10 @@
                     <span id="duration-1">00:00</span>
                 </div>
                 <div class="controls">
-                    <button class="icon-btn" onclick="playAudio(1)" title="재생">
+                    <button id="play-btn-1" class="icon-btn" onclick="playAudio(1)" title="재생">
                         <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
                     </button>
-                    <button class="icon-btn" onclick="pauseAudio(1)" title="일시정지">
+                    <button id="pause-btn-1" class="icon-btn" onclick="pauseAudio(1)" title="일시정지">
                         <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                     </button>
                     <button class="icon-btn" onclick="replayAudio(1)" title="다시 재생">
@@ -277,10 +289,10 @@
                     <span id="duration-2">00:00</span>
                 </div>
                 <div class="controls">
-                    <button class="icon-btn" onclick="playAudio(2)" title="재생">
+                    <button id="play-btn-2" class="icon-btn" onclick="playAudio(2)" title="재생">
                         <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
                     </button>
-                    <button class="icon-btn" onclick="pauseAudio(2)" title="일시정지">
+                    <button id="pause-btn-2" class="icon-btn" onclick="pauseAudio(2)" title="일시정지">
                         <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                     </button>
                     <button class="icon-btn" onclick="replayAudio(2)" title="다시 재생">
@@ -306,10 +318,10 @@
                     <span id="duration-3">00:00</span>
                 </div>
                 <div class="controls">
-                    <button class="icon-btn" onclick="playAudio(3)" title="재생">
+                    <button id="play-btn-3" class="icon-btn" onclick="playAudio(3)" title="재생">
                         <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
                     </button>
-                    <button class="icon-btn" onclick="pauseAudio(3)" title="일시정지">
+                    <button id="pause-btn-3" class="icon-btn" onclick="pauseAudio(3)" title="일시정지">
                         <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                     </button>
                     <button class="icon-btn" onclick="replayAudio(3)" title="다시 재생">
@@ -335,10 +347,10 @@
                     <span id="duration-4">00:00</span>
                 </div>
                 <div class="controls">
-                    <button class="icon-btn" onclick="playAudio(4)" title="재생">
+                    <button id="play-btn-4" class="icon-btn" onclick="playAudio(4)" title="재생">
                         <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
                     </button>
-                    <button class="icon-btn" onclick="pauseAudio(4)" title="일시정지">
+                    <button id="pause-btn-4" class="icon-btn" onclick="pauseAudio(4)" title="일시정지">
                         <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                     </button>
                     <button class="icon-btn" onclick="replayAudio(4)" title="다시 재생">
@@ -395,7 +407,28 @@
                 }
             });
 
+            const playBtn = document.getElementById(`play-btn-${i}`);
+            const pauseBtn = document.getElementById(`pause-btn-${i}`);
+
+            audio.addEventListener('play', () => {
+                if (playBtn) playBtn.classList.add('play-active');
+                if (pauseBtn) pauseBtn.classList.remove('pause-active');
+            });
+
+            audio.addEventListener('pause', () => {
+                if (playBtn) playBtn.classList.remove('play-active');
+                if (pauseBtn) {
+                    if (!audio.ended && audio.currentTime > 0) {
+                        pauseBtn.classList.add('pause-active');
+                    } else {
+                        pauseBtn.classList.remove('pause-active');
+                    }
+                }
+            });
+
             audio.addEventListener('ended', () => {
+                if (playBtn) playBtn.classList.remove('play-active');
+                if (pauseBtn) pauseBtn.classList.remove('pause-active');
                 if (!audio.loop) {
                     audio.currentTime = 0;
                 }
@@ -417,6 +450,8 @@
 
         function playAudio(trackNum) {
             const audio = document.getElementById(`audio-${trackNum}`);
+            const playBtn = document.getElementById(`play-btn-${trackNum}`);
+            if (playBtn) playBtn.blur();
             audio.play().catch(error => {
                 console.error("오디오 재생 오류 (파일 경로를 확인하세요):", error);
                 alert("오디오 파일을 재생할 수 없습니다. 경로를 확인해주세요.");
@@ -425,6 +460,8 @@
 
         function pauseAudio(trackNum) {
             const audio = document.getElementById(`audio-${trackNum}`);
+            const pauseBtn = document.getElementById(`pause-btn-${trackNum}`);
+            if (pauseBtn) pauseBtn.blur();
             audio.pause();
         }
 
