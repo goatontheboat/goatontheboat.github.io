@@ -919,7 +919,6 @@
                 <div class="sound-item-head">
                     <h3>MASTER</h3>
                 </div>
-                <p class="master-sub">전체 트랙을 한 번에 재생·일시정지하고 마스터 볼륨을 조절합니다.</p>
                 <div class="master-actions">
                     <button id="master-play-toggle" class="master-btn" onclick="toggleMasterPlay()" title="전체 재생 / 일시정지">
                         <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
@@ -1037,10 +1036,10 @@
             }
             btn.classList.remove('play-active', 'pause-active');
             if (anyPlaying) {
-                btn.innerHTML = `${PLAY_SVG}<span>재생 중 (일시정지)</span>`;
+                btn.innerHTML = `${PLAY_SVG}<span>재생 중</span>`;
                 btn.classList.add('play-active');
             } else if (anyPaused) {
-                btn.innerHTML = `${PAUSE_SVG}<span>일시정지 (계속)</span>`;
+                btn.innerHTML = `${PAUSE_SVG}<span>일시정지</span>`;
                 btn.classList.add('pause-active');
             } else {
                 btn.innerHTML = `${PLAY_SVG}<span>전체 재생</span>`;
