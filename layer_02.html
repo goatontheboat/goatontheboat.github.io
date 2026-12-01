@@ -228,6 +228,25 @@
             background: #FFE86E;
         }
 
+        @media (max-width: 420px) {
+            .controls {
+                gap: clamp(5px, 1.8vw, 10px);
+            }
+            .icon-btn {
+                width: clamp(32px, 9.2vw, 40px);
+                height: clamp(32px, 9.2vw, 40px);
+                font-size: clamp(0.72rem, 2vw, 0.85rem);
+            }
+            .icon-btn svg {
+                width: clamp(13px, 3.8vw, 16px);
+                height: clamp(13px, 3.8vw, 16px);
+            }
+            .text-btn {
+                width: auto;
+                padding: 0 clamp(7px, 2.5vw, 12px);
+            }
+        }
+
         .volume-container {
             display: flex;
             align-items: center;
